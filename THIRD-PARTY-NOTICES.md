@@ -2,7 +2,7 @@
 
 Tecton Geomechanics is proprietary software (see `LICENSE.md`). It is built with the open-source components listed below, each used under its own licence. Nothing in the Tecton Geomechanics licence agreement restricts any right you have under these licences in respect of the components themselves.
 
-All components are Rust crates linked into the executables (`Tecton.exe` / `Tecton.app`, `gm-mcp`, `gm`), unmodified, from [crates.io](https://crates.io). The full licence text of each component is in its source repository, linked in the table. For the components under the MPL-2.0, the source code is available unmodified at the address given.
+All components are Rust crates linked into the executables (`Tecton.exe` / `Tecton.app`, `gm`), unmodified, from [crates.io](https://crates.io). The full licence text of each component is in its source repository, linked in the table. For the components under the MPL-2.0, the source code is available unmodified at the address given.
 
 ## Icons and assets
 

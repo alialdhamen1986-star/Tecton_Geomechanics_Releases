@@ -6,10 +6,9 @@ This file teaches an AI agent (Claude, ChatGPT, Codex, Gemini or any other MCP c
 
 Tecton Geomechanics is a desktop program for wellbore geomechanics. It builds a one-dimensional mechanical earth model (1D MEM) from well logs and computes the safe mud weight window. It has the modules Data, Petrophysics, 1D GM model, Wellbore stability, Stress relaxation (experimental), Hydraulics and ECD, and Wellbore imaging.
 
-There are three programs built on the same engine:
+There are two programs built on the same engine:
 
-- `Tecton.exe` (Windows) or `Tecton.app` (macOS): the desktop application the user works in.
-- `gm-mcp`: the Model Context Protocol server. Every command of the software is one MCP tool.
+- `Tecton.exe` (Windows) or `Tecton.app` (macOS): the desktop application the user works in. It is also the Model Context Protocol server: an AI client starts it with the argument `--mcp`, and it then runs as the server in place of the window. Every command of the software is one MCP tool.
 - `gm`: the command-line tool (`gm commands`, `gm call <command> '<json>' --project <file>`).
 
 The application and the MCP server operate on the same project file. Every change the agent makes appears in the application at once, is recorded in the history with the actor "ai", and can be undone with `undo`. The user may be editing the same project by hand at the same time.
@@ -26,13 +25,13 @@ The server speaks MCP over standard input and output.
 
 | Platform | Command |
 |---|---|
-| Windows | `<install folder>\gm-mcp.exe` (beside `Tecton.exe`) |
-| macOS | `/Applications/Tecton.app/Contents/MacOS/gm-mcp` |
+| Windows | `C:\Users\<you>\AppData\Local\Programs\Tecton Geomechanics\Tecton.exe --mcp` (replace `<you>` with the Windows user name; **Connect AI…** shows the exact path) |
+| macOS | `/Applications/Tecton.app/Contents/MacOS/Tecton --mcp` |
 
-Arguments:
+Arguments, after `--mcp`:
 
 - `--follow-app`: serve the project open in the application, and follow it when the user opens another one. Use this in almost every case.
-- `--project <file.json>`: serve one project file without the application.
+- `--project <file.json>`: serve one project file without the application window.
 - `--follow-app --http <port>`: streamable HTTP transport at `http://127.0.0.1:<port>/mcp/<token>`, for clients that only reach remote servers. The random token is the access control; anyone who has the full address can read and change the project.
 
 Claude desktop (`claude_desktop_config.json`), Cursor, LM Studio and similar JSON configurations:
@@ -41,8 +40,8 @@ Claude desktop (`claude_desktop_config.json`), Cursor, LM Studio and similar JSO
 {
   "mcpServers": {
     "geomechanics": {
-      "command": "C:\\Tecton Geomechanics\\gm-mcp.exe",
-      "args": ["--follow-app"]
+      "command": "C:\\Users\\<you>\\AppData\\Local\\Programs\\Tecton Geomechanics\\Tecton.exe",
+      "args": ["--mcp", "--follow-app"]
     }
   }
 }
@@ -51,15 +50,15 @@ Claude desktop (`claude_desktop_config.json`), Cursor, LM Studio and similar JSO
 Claude Code:
 
 ```
-claude mcp add geomechanics -- "C:\Tecton Geomechanics\gm-mcp.exe" --follow-app
+claude mcp add geomechanics -- "C:\Users\<you>\AppData\Local\Programs\Tecton Geomechanics\Tecton.exe" --mcp --follow-app
 ```
 
 Codex CLI (`~/.codex/config.toml`):
 
 ```toml
 [mcp_servers.geomechanics]
-command = "C:\\Tecton Geomechanics\\gm-mcp.exe"
-args = ["--follow-app"]
+command = "C:\\Users\\<you>\\AppData\\Local\\Programs\\Tecton Geomechanics\\Tecton.exe"
+args = ["--mcp", "--follow-app"]
 ```
 
 Gemini CLI (`~/.gemini/settings.json`): the same `mcpServers` block as Claude desktop.
@@ -67,7 +66,7 @@ Gemini CLI (`~/.gemini/settings.json`): the same `mcpServers` block as Claude de
 VS Code (user `mcp.json`):
 
 ```json
-{ "servers": { "geomechanics": { "type": "stdio", "command": "C:\\Tecton Geomechanics\\gm-mcp.exe", "args": ["--follow-app"] } } }
+{ "servers": { "geomechanics": { "type": "stdio", "command": "C:\\Users\\<you>\\AppData\\Local\\Programs\\Tecton Geomechanics\\Tecton.exe", "args": ["--mcp", "--follow-app"] } } }
 ```
 
 Check the connection with `project_summary`. If it reports no project, ask the user to open or create one in the application.

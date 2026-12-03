@@ -52,16 +52,18 @@ Download the files from the [Releases page](https://github.com/alialdhamen1986-s
 
 ### Windows 10 or 11 (64-bit)
 
-1. Download `Tecton-Geomechanics-0.5.0-beta-windows-x64.zip`.
-2. Extract it to a folder of your choice, for example `C:\Tecton Geomechanics`. Do not run it from inside the zip.
-3. Run `Tecton.exe`. Windows SmartScreen may warn about an unknown publisher: choose **More info > Run anyway**.
+1. Download the installer, `Tecton-Geomechanics-0.5.0-beta-windows-x64-setup.exe`. If your browser holds the file back as "not commonly downloaded", choose **Keep** (Edge: **⋯ > Keep > Show more > Keep anyway**).
+2. Open the downloaded file. Windows SmartScreen may warn about an unknown publisher, because the installer is not yet code-signed: choose **More info > Run anyway**.
+3. Read the licence agreement and terms of use, choose **I accept**, then **Next** and **Install**. Administrator rights are not needed.
+4. Start Tecton Geomechanics from the desktop shortcut or the Start menu.
 
-The folder contains:
+The installer adds a desktop shortcut (it can be switched off in the wizard), a Start menu entry and an uninstaller. To remove the program, use **Settings > Apps > Installed apps > Tecton Geomechanics > Uninstall**; your projects and settings are kept.
+
+The program is installed for the current user in `%LOCALAPPDATA%\Programs\Tecton Geomechanics`. The folder contains:
 
 | File | Purpose |
 |---|---|
-| `Tecton.exe` | The desktop application. |
-| `gm-mcp.exe` | The MCP server that AI agents connect to. Keep it in the same folder as `Tecton.exe`. |
+| `Tecton.exe` | The desktop application. It is also the MCP server that AI agents connect to: an AI client starts it as `Tecton.exe --mcp`. |
 | `gm.exe` | Command-line tool (scripting and batch work). |
 | `LICENSE.md`, `README.md`, `THIRD-PARTY-NOTICES.md` | Licence, this guide and open-source notices. |
 | `TECTON_FOR_AI_AGENTS.md` | Guide for AI agents: how to connect and how to work with the software. |
@@ -72,7 +74,7 @@ The folder contains:
 2. Drag **Tecton** into **Applications**.
 3. The macOS build is **not signed** by Apple. The first time, right-click (or Control-click) Tecton in Applications and choose **Open**, then **Open** again. If macOS still refuses, open **System Settings > Privacy & Security** and choose **Open Anyway**.
 
-The MCP server is inside the application bundle: `/Applications/Tecton.app/Contents/MacOS/gm-mcp`.
+The MCP server is the application itself, started with `--mcp`: `/Applications/Tecton.app/Contents/MacOS/Tecton --mcp`.
 
 ### System requirements
 
@@ -148,7 +150,7 @@ Keep the application open next to the agent's window: every change appears on sc
 
 ## Connect an AI agent (MCP)
 
-Tecton includes an MCP server (`gm-mcp`). Every command of the software is a tool the agent can call.
+The MCP server is built into Tecton: an AI client starts the program with the argument `--mcp`, and it then runs as the server in place of the window. Every command of the software is a tool the agent can call.
 
 **Easiest:** in the application, open **Help > Connect AI…** (or **Connect an AI agent…** on the start page). It detects the AI clients installed on the computer (Claude desktop, Claude Code, Codex / ChatGPT desktop, Gemini CLI, VS Code, Cursor, LM Studio), registers the server with them and runs a self-test. Restart the AI client afterwards.
 
@@ -158,17 +160,18 @@ Tecton includes an MCP server (`gm-mcp`). Every command of the software is a too
 {
   "mcpServers": {
     "geomechanics": {
-      "command": "C:\\Tecton Geomechanics\\gm-mcp.exe",
-      "args": ["--follow-app"]
+      "command": "C:\\Users\\<you>\\AppData\\Local\\Programs\\Tecton Geomechanics\\Tecton.exe",
+      "args": ["--mcp", "--follow-app"]
     }
   }
 }
 ```
 
-On macOS the command is `/Applications/Tecton.app/Contents/MacOS/gm-mcp`.
+Replace `<you>` with your Windows user name; **Connect AI…** shows the exact command for your computer. On macOS the command is `/Applications/Tecton.app/Contents/MacOS/Tecton`.
 
+- `--mcp` runs Tecton as the MCP server; it is always the first argument.
 - `--follow-app` serves the project open in the application and follows it when you open another one.
-- `--project <file.json>` serves one project file without the application.
+- `--project <file.json>` serves one project file without the application window.
 - `--follow-app --http <port>` serves the streamable HTTP transport at `http://127.0.0.1:<port>/mcp/<token>` for clients that only connect to remote servers. Anyone who has the full address can read and change the project: do not publish it.
 
 **Data access.** By default the agent receives statistics and summaries, not sample values. You can allow sample values under **Connect AI… > Data access**; only you can change this setting, not the agent. Information an agent reads may be sent to its provider under the provider's own terms.
@@ -179,7 +182,7 @@ The full guide for agents, with the workflow and the command reference, is in [`
 
 - Each release runs for **one year from its build date**. This release (v0.5 Beta) shows its expiry date under **Help > About Tecton Geomechanics**.
 - The licence is renewed **only by updating** to a newer release, which carries a new year.
-- **Help > Check for updates** looks for a newer release on this GitHub page. On Windows, **Download and install** replaces the program files and restarts Tecton; on macOS the new disk image opens for you to drag into Applications.
+- **Help > Check for updates** looks for a newer release on this GitHub page. On Windows, **Download and install** downloads the new installer, updates the installed program and restarts Tecton; on macOS the new disk image opens for you to drag into Applications.
 - Your projects are ordinary files on your computer. Updates and the end of a licence period never change or delete them.
 - You can always download the latest release manually from the [Releases page](https://github.com/alialdhamen1986-star/Tecton_Geomechanics_Releases/releases).
 
