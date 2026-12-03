@@ -1,0 +1,482 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tecton Geomechanics: learn wellbore geomechanics by building the model</title>
+<meta name="description" content="Free wellbore geomechanics software for students, researchers and learners: build a 1D mechanical earth model, petrophysics, wellbore stability and borehole-image interpretation, with theory built in and an AI tutor over MCP (Claude, ChatGPT, Gemini).">
+<meta property="og:title" content="Tecton Geomechanics">
+<meta property="og:description" content="Learn wellbore geomechanics by building the model. Free for students, researchers and learners, on Windows and macOS.">
+<meta property="og:image" content="img/overview.webp">
+<meta name="theme-color" content="#0d1014">
+<link rel="icon" href="assets/tecton-icon.png">
+<link rel="stylesheet" href="assets/style.css">
+<script>document.documentElement.classList.add("js")</script>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="Tecton Geomechanics home"><img src="assets/tecton-logo-dark.svg" alt="Tecton Geomechanics"></a>
+    <nav>
+      <a href="#learn">Who it's for</a>
+      <a href="#workflow">Workflow</a>
+      <a href="#tour">Modules</a>
+      <a href="#ai">AI agents</a>
+      <a href="#download">Download</a>
+      <a href="#start">Get started</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <a class="btn btn-primary" href="#download">Download free</a>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap">
+    <span class="badge"><b>v0.5 Beta</b> Free for students, researchers and learners · Windows and macOS</span>
+    <h1>Learn wellbore geomechanics <em>by building the model.</em></h1>
+    <p class="lead">Tecton Geomechanics is a free desktop lab for students, researchers and anyone learning geomechanics. Take a well from raw logs to a safe mud weight window, see the equations and references behind every step, and test your own ideas. Stuck? Connect Claude, ChatGPT or Gemini as your tutor: it builds, explains and changes the model while you watch, and every step can be undone.</p>
+    <div class="cta">
+      <a class="btn btn-primary" href="https://github.com/alialdhamen1986-star/Tecton_Geomechanics_Releases/releases/download/v0.5.0-beta/Tecton-Geomechanics-0.5.0-beta-windows-x64.zip">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 5.5 10.5 4.5v7H3zM11.5 4.4 21 3v8.5h-9.5zM3 12.5h7.5v7L3 18.5zM11.5 12.5H21V21l-9.5-1.4z"/></svg>
+        Download for Windows <small>20.6 MB</small></a>
+      <a class="btn btn-ghost" href="https://github.com/alialdhamen1986-star/Tecton_Geomechanics_Releases/releases/download/v0.5.0-beta/Tecton-Geomechanics-0.5.0-beta-macos-arm64.dmg">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.4 12.6c0-2.3 1.9-3.4 2-3.5-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.1-2.8.9-3.5.9s-1.8-.8-3-.8C7 7.4 5.6 8.3 4.8 9.7c-1.7 2.9-.4 7.2 1.2 9.6.8 1.2 1.8 2.5 3 2.4 1.2 0 1.7-.8 3.1-.8 1.5 0 1.9.8 3.1.8 1.3 0 2.1-1.2 2.9-2.3.9-1.3 1.3-2.6 1.3-2.7-.1 0-2.5-1-2.6-4.1zM14.1 5.8c.7-.8 1.1-1.9 1-3-1 0-2.1.6-2.8 1.4-.6.7-1.2 1.8-1 2.9 1 .1 2.1-.5 2.8-1.3z"/></svg>
+        macOS (Apple Silicon)</a>
+      <a class="btn btn-ghost" href="#ai">See the AI build a model →</a>
+    </div>
+    <div class="trust"><span>Free to use</span><span>Sample well with answer keys</span><span>Theory and references built in</span><span>No account, works offline</span></div>
+
+    <div class="hero-shot reveal">
+      <div class="shot"><div class="bar"><i></i><i></i><i></i><span>Tecton Geomechanics · Overview</span></div>
+        <img src="img/overview.webp" alt="Tecton Geomechanics overview dashboard: mud weight window, well path, calibration table and formations" data-cap="Overview: key results, mud weight window, well path and calibration at a glance"></div>
+    </div>
+
+    <div class="stats reveal">
+      <div><b>11<small> steps</small></b><span>complete 1D MEM workflow, logs to mud weight window</span></div>
+      <div><b>113<small> tools</small></b><span>every command exposed to AI agents over MCP</span></div>
+      <div><b>7<small> steps</small></b><span>deterministic petrophysics with an editable equation library</span></div>
+      <div><b>100<small>%</small></b><span>of changes recorded in the history, with undo</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- AUDIENCE -->
+<section id="learn" style="padding-bottom:40px">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Made for learning</span>
+      <h2>A geomechanics lab on your laptop.</h2>
+      <p class="lead">Professional geomechanics software is usually costly and hard to get outside industry. Tecton gives you the complete workflow for free, with the theory on screen and a realistic well to practise on.</p>
+    </div>
+    <div class="grid aud reveal">
+      <div class="card">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c0 1.5 3 3 6 3s6-1.5 6-3v-5"/></svg></div>
+        <h3>Students</h3>
+        <p>Turn lecture theory into a working model. Follow six tutorials on the synthetic well SHM-017 and check your petrophysics, stresses and image picks against the answer keys. Ideal for coursework, projects and theses.</p>
+        <ul><li>Step-by-step tutorials</li><li>Answer keys to check yourself</li><li>Every equation explained (F1)</li></ul>
+      </div>
+      <div class="card">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="6"/><path d="M14.5 14.5 21 21"/><path d="M8 10h4M10 8v4"/></svg></div>
+        <h3>Researchers</h3>
+        <p>Compare pore-pressure methods, failure criteria and stress models side by side in scenarios. Every result records the methods and equations that produced it, and everything exports as LAS, CSV, JSON or vector figures for your papers.</p>
+        <ul><li>Scenarios for sensitivity studies</li><li>Model provenance for reproducibility</li><li>Scriptable via command line and MCP</li></ul>
+      </div>
+      <div class="card">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5M9 7h6M9 11h6"/></svg></div>
+        <h3>Learners and instructors</h3>
+        <p>Teaching yourself, or teaching a class? Ask an AI tutor to explain why the hole collapses, with the equations and references, and undo any experiment. Instructors can hand out the sample well as a ready-made exercise.</p>
+        <ul><li>AI tutor that cites its sources</li><li>Safe to experiment: undo anything</li><li>Ready-made class exercise</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WORKFLOW -->
+<section id="workflow">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">The 1D geomechanics workflow</span>
+      <h2>Eleven steps. One model. Always up to date.</h2>
+      <p class="lead">Work from left to right through the standard mechanical earth model workflow. Every tool opens in its own window, and every change re-runs the model, so the mud weight window always reflects your latest decision.</p>
+    </div>
+    <div class="rail reveal" id="rail"></div>
+    <div class="step-view reveal">
+      <div class="txt" id="stepTxt"></div>
+      <div class="shot"><div class="bar"><i></i><i></i><i></i><span id="stepBar">1D GM model</span></div><img id="stepImg" src="img/step01.webp" alt="Workflow step" data-cap=""></div>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCT TOUR -->
+<section id="tour" style="padding-top:40px">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Product tour</span>
+      <h2>Every module a geomechanics study needs.</h2>
+      <p class="lead">Data, petrophysics, the 1D model, stability, borehole images, hydraulics and well planning share one project and one engine, so nothing is copied between programs.</p>
+    </div>
+    <div class="tour-tabs reveal" id="tourTabs"></div>
+    <div id="tourPanes" class="reveal"></div>
+  </div>
+</section>
+
+<!-- FEATURE GRID -->
+<section style="padding-top:30px">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Easy to learn, rigorous enough for research</span>
+      <h2>Serious science, without the friction.</h2>
+    </div>
+    <div class="grid reveal">
+      <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19V5M4 19h16M8 15l3-4 3 2 5-7"/></svg></div><h3>Calibrated, not just computed</h3><p>Fit pore pressure to formation tests, horizontal stresses to LOT and XLOT, and rock strength to breakouts on the caliper and the image. A misfit table tells you how good the model is.</p></div>
+      <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3"/></svg></div><h3>Several failure criteria</h3><p>Mohr-Coulomb, Drucker-Prager and more, Kirsch near-wellbore stresses, allowed breakout width, and orientation and lower-hemisphere plots for any trajectory.</p></div>
+      <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg></div><h3>Pivot-point pore pressure</h3><p>Eaton and other methods with normal compaction trends you drag on screen. Pivots, trends and curves are edited directly in the log view.</p></div>
+      <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M9 4v16"/></svg></div><h3>Scenarios</h3><p>Keep several models per well, compare them, lock the one you reported, and transfer a model to a planned well along its trajectory.</p></div>
+      <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5M12 7v5l3 2"/></svg></div><h3>Full history and undo</h3><p>Every change, by you or by an AI agent, is recorded with who made it. Undo any step with <kbd>Ctrl</kbd>+<kbd>Z</kbd>.</p></div>
+      <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></svg></div><h3>Publication-ready exports</h3><p>Figures as PNG, SVG and PDF; results as LAS, CSV and JSON; picks and rose diagrams for your report.</p></div>
+      <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v16H4z"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></div><h3>Theory built in</h3><p>Press <kbd>F1</kbd> anywhere: the help explains each method with its equations, the effect of every input, and the literature it comes from.</p></div>
+      <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l3 7h7l-5.5 4.5L18.5 21 12 16.5 5.5 21l2-7.5L2 9h7z"/></svg></div><h3>Units your way</h3><p>MD or TVD, feet or metres, ppg, sg, pcf or psi/ft. Switch once and every plot, table and dialog follows.</p></div>
+      <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div><h3>Private by design</h3><p>Projects are plain files on your computer. No cloud, no account. An internet connection is used only to check for updates.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- AI -->
+<section class="ai" id="ai">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow" style="color:var(--steel)">AI agents · Model Context Protocol</span>
+      <h2>An AI tutor that builds the model with you.</h2>
+      <p class="lead">Tecton ships with an MCP server. Every one of its 113 commands is a tool your AI assistant can call. Ask it to build the model step by step and explain each decision, to show what happens when you change a parameter, or to check your own work, while every change appears on screen in front of you.</p>
+    </div>
+
+    <div class="ai-split">
+      <div class="steps3 reveal">
+        <div>
+          <h3>Connect in one click</h3>
+          <p>In Tecton, open <b>Help › Connect AI…</b>. It finds the AI apps on your computer, registers Tecton with them, backs up their settings first and runs a self-test. Restart your AI app and you are connected.</p>
+          <div class="clients"><span>Claude desktop</span><span>Claude Code</span><span>ChatGPT desktop</span><span>Codex CLI</span><span>Gemini CLI</span><span>VS Code</span><span>Cursor</span><span>LM Studio</span></div>
+        </div>
+        <div>
+          <h3>Teach your AI the software</h3>
+          <p>Give it <code>TECTON_FOR_AI_AGENTS.md</code>: the connection settings, the rules, the workflow order and the full command reference in one file. It then knows how a geomechanics model is built, in which order, and what each tool does. <a href="#teach">How to add it ↓</a></p>
+        </div>
+        <div>
+          <h3>Ask, watch and steer</h3>
+          <p>Keep Tecton next to the chat. The agent works on the project you have open, and every change it makes appears on screen right away, marked “by AI agent” in the history. Don't like a change? Undo it.</p>
+        </div>
+        <div class="note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><div><b>You control what the AI sees.</b> By default the agent receives statistics and summaries, not your raw log values. Only you can allow sample values, under <b>Connect AI… › Data access</b>; the agent cannot change it.</div></div>
+      </div>
+
+      <div class="chat reveal" id="chat">
+        <header><span class="dot"></span> Your AI assistant · connected to <b style="color:var(--text);margin-left:4px">geomechanics</b></header>
+        <div class="body">
+          <div class="msg user typing">Build the geomechanical model of SHM-017 from the sample folder, calibrate it to the caliper and show me the mud weight window.</div>
+          <div class="tools typing">
+            <div class="tool">project_summary <em>ok</em></div>
+            <div class="tool">help · topic "agent" <em>ok</em></div>
+            <div class="tool">well_create · SHM-017, DF 87.5 m <em>ok</em></div>
+            <div class="tool">import_las · SHM-017_MAIN_LOGS.las <em>14 curves</em></div>
+            <div class="tool">set_tops · 25 formation tops <em>ok</em></div>
+            <div class="tool">add_points · VALID pressure tests, LOT <em>ok</em></div>
+            <div class="tool">mem_configure · Eaton, poroelastic, Mohr-Coulomb <em>ok</em></div>
+            <div class="tool">mem_run <em>model up to date</em></div>
+            <div class="tool">stability_point · 3,501 ft <em>ok</em></div>
+          </div>
+          <div class="msg ai typing"><p>The model is built and calibrated: the RMS misfit over the 43 calibration points is <b>2.3 pcf</b>. The overview and the mud weight window are open in Tecton.</p><p>The narrowest window is <b>42.9 pcf at 3,386 ft</b>. A single mud weight of 75.9 to 115.3 pcf satisfies all open-hole limits. These are model estimates; please review them against field data.</p></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="teach" id="teach">
+      <div class="reveal">
+        <span class="eyebrow" style="color:var(--steel)">Teach your AI</span>
+        <h2 style="font-size:clamp(26px,3vw,36px);margin:12px 0 14px">One file turns a chatbot into a geomechanics assistant.</h2>
+        <p class="lead" style="font-size:17px">The guide tells the agent how to connect, which rules to follow (read before changing, consult the technical reference, ask before deleting) and the order of the workflow, with every tool and its arguments. Add it once and the agent works like a colleague who has read the manual.</p>
+        <div class="file-card">
+          <div class="fi">.MD</div>
+          <div><b>TECTON_FOR_AI_AGENTS.md</b><span>Guide for AI agents · 38 KB · also inside the Windows zip</span></div>
+          <div class="acts">
+            <a class="btn btn-ghost" href="https://github.com/alialdhamen1986-star/Tecton_Geomechanics_Releases/blob/main/TECTON_FOR_AI_AGENTS.md">Read</a>
+            <a class="btn btn-primary" href="https://github.com/alialdhamen1986-star/Tecton_Geomechanics_Releases/releases/download/v0.5.0-beta/TECTON_FOR_AI_AGENTS.md">Download</a>
+          </div>
+        </div>
+        <div class="note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v5h1"/></svg><div><b>No file at hand?</b> The same guide is built into the server. Just tell your agent: <i>“Call the Tecton <code>help</code> tool with topic <code>agent</code> and follow it.”</i></div></div>
+      </div>
+
+      <div class="howto reveal">
+        <div class="tabs" id="howTabs">
+          <button class="on" data-p="h1">Claude desktop</button>
+          <button data-p="h2">Claude Code</button>
+          <button data-p="h3">ChatGPT / Codex</button>
+          <button data-p="h4">Gemini CLI</button>
+          <button data-p="h5">VS Code / Cursor</button>
+          <button data-p="h6">Manual setup</button>
+        </div>
+        <div class="pane on" id="h1"><ol>
+          <li>Connect Tecton with <b>Help › Connect AI…</b> and restart Claude.</li>
+          <li>Create a <b>Project</b> in Claude (for example “Geomechanics”) and add <code>TECTON_FOR_AI_AGENTS.md</code> to its <b>project knowledge</b>. Every chat in that project will know Tecton.</li>
+          <li>Or, for a single chat, attach the file to your first message.</li>
+          <li>Open your project in Tecton and ask: <i>“Build the 1D model of my well and show me the mud weight window.”</i></li>
+        </ol></div>
+        <div class="pane" id="h2"><ol>
+          <li>Register the server (Connect AI… does this for you, or run the command below).</li>
+          <li>Copy the guide into your working folder as <code>CLAUDE.md</code>, or mention it in a chat as <code>@TECTON_FOR_AI_AGENTS.md</code>.</li>
+        </ol>
+        <div class="codebox"><pre>claude mcp add geomechanics -- "C:\Tecton Geomechanics\gm-mcp.exe" --follow-app</pre><button class="copy">Copy</button></div></div>
+        <div class="pane" id="h3"><ol>
+          <li><b>ChatGPT desktop / Codex:</b> Connect AI… registers Tecton in Codex's <code>~/.codex/config.toml</code>, which the ChatGPT desktop app also uses.</li>
+          <li><b>Codex CLI:</b> save the guide as <code>AGENTS.md</code> in your working folder; Codex reads it automatically.</li>
+          <li><b>ChatGPT Projects:</b> add the guide to the project's files, or attach it to the chat.</li>
+        </ol>
+        <div class="codebox"><pre><span class="c"># ~/.codex/config.toml</span>
+[mcp_servers.geomechanics]
+command = <span class="s">"C:\\Tecton Geomechanics\\gm-mcp.exe"</span>
+args = [<span class="s">"--follow-app"</span>]</pre><button class="copy">Copy</button></div></div>
+        <div class="pane" id="h4"><ol>
+          <li>Connect AI… adds Tecton to <code>~/.gemini/settings.json</code>.</li>
+          <li>Save the guide as <code>GEMINI.md</code> in your working folder; Gemini CLI loads it as context.</li>
+        </ol></div>
+        <div class="pane" id="h5"><ol>
+          <li>Connect AI… registers Tecton in VS Code's user <code>mcp.json</code> and in Cursor.</li>
+          <li><b>VS Code (Copilot):</b> save the guide as <code>.github/copilot-instructions.md</code>. <b>Cursor:</b> add it as a rule in <code>.cursor/rules</code>.</li>
+        </ol>
+        <div class="codebox"><pre>{ <span class="k">"servers"</span>: { <span class="k">"geomechanics"</span>: { <span class="k">"type"</span>: <span class="s">"stdio"</span>,
+  <span class="k">"command"</span>: <span class="s">"C:\\Tecton Geomechanics\\gm-mcp.exe"</span>, <span class="k">"args"</span>: [<span class="s">"--follow-app"</span>] } } }</pre><button class="copy">Copy</button></div></div>
+        <div class="pane" id="h6"><p>For any MCP client: add Tecton's server to its configuration. The format below is used by Claude desktop (<code>claude_desktop_config.json</code>), Gemini CLI, Cursor and LM Studio.</p>
+        <div class="codebox"><pre>{
+  <span class="k">"mcpServers"</span>: {
+    <span class="k">"geomechanics"</span>: {
+      <span class="k">"command"</span>: <span class="s">"C:\\Tecton Geomechanics\\gm-mcp.exe"</span>,
+      <span class="k">"args"</span>: [<span class="s">"--follow-app"</span>]
+    }
+  }
+}</pre><button class="copy">Copy</button></div>
+        <p style="margin-top:14px">On macOS the command is <code>/Applications/Tecton.app/Contents/MacOS/gm-mcp</code>. <code>--follow-app</code> works on the project open in Tecton; <code>--project file.json</code> works on a file without the app; <code>--http &lt;port&gt;</code> serves clients that only reach remote servers.</p></div>
+      </div>
+    </div>
+
+    <div class="prompts reveal">
+      <div>Build the 1D model of SHM-017 step by step, and stop after each step to explain what you did and why.</div>
+      <div>Why does the model predict breakouts in Formation N? Explain it with the equations and cite the sources.</div>
+      <div>I am a student: show me how the mud weight window changes if I switch from Mohr-Coulomb to Drucker-Prager, then undo it.</div>
+      <div>I picked the breakouts myself. Compare my picks with automatic picking and tell me where we disagree.</div>
+    </div>
+  </div>
+</section>
+
+<!-- DOWNLOAD -->
+<section id="download">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Download</span>
+      <h2>Free. Installed in a minute.</h2>
+      <p class="lead">No installer, no account, no licence key. Download, extract and run. Version 0.5 Beta, released December 2026.</p>
+    </div>
+    <div class="dl-grid reveal">
+      <div class="dl">
+        <div class="os"><svg viewBox="0 0 24 24" fill="#6ea8ff"><path d="M3 5.5 10.5 4.5v7H3zM11.5 4.4 21 3v8.5h-9.5zM3 12.5h7.5v7L3 18.5zM11.5 12.5H21V21l-9.5-1.4z"/></svg><div><h3>Windows</h3><span>Windows 10 or 11, 64-bit</span></div></div>
+        <a class="btn btn-primary" href="https://github.com/alialdhamen1986-star/Tecton_Geomechanics_Releases/releases/download/v0.5.0-beta/Tecton-Geomechanics-0.5.0-beta-windows-x64.zip">Download .zip <small>20.6 MB</small></a>
+        <div class="meta">Tecton-Geomechanics-0.5.0-beta-windows-x64.zip</div>
+        <ol>
+          <li>Click <b>Download .zip</b>. If your browser blocks it as “isn't commonly downloaded”, keep the file: <a href="#browser-warning">see how</a>.</li>
+          <li>Optional, saves a warning later: right-click the zip › <b>Properties</b> › tick <b>Unblock</b> › <b>OK</b>.</li>
+          <li>Right-click the zip › <b>Extract All…</b>, for example to <code>C:\Tecton Geomechanics</code>. Don't run it from inside the zip.</li>
+          <li>Open the folder and double-click <b>Tecton.exe</b>. If Windows shows the blue warning, <a href="#smartscreen">see below</a>.</li>
+        </ol>
+      </div>
+      <div class="dl">
+        <div class="os"><svg viewBox="0 0 24 24" fill="#eeeae2"><path d="M16.4 12.6c0-2.3 1.9-3.4 2-3.5-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.1-2.8.9-3.5.9s-1.8-.8-3-.8C7 7.4 5.6 8.3 4.8 9.7c-1.7 2.9-.4 7.2 1.2 9.6.8 1.2 1.8 2.5 3 2.4 1.2 0 1.7-.8 3.1-.8 1.5 0 1.9.8 3.1.8 1.3 0 2.1-1.2 2.9-2.3.9-1.3 1.3-2.6 1.3-2.7-.1 0-2.5-1-2.6-4.1zM14.1 5.8c.7-.8 1.1-1.9 1-3-1 0-2.1.6-2.8 1.4-.6.7-1.2 1.8-1 2.9 1 .1 2.1-.5 2.8-1.3z"/></svg><div><h3>macOS</h3><span>macOS 12 or later, Apple Silicon (M1 and newer)</span></div></div>
+        <a class="btn btn-primary" href="https://github.com/alialdhamen1986-star/Tecton_Geomechanics_Releases/releases/download/v0.5.0-beta/Tecton-Geomechanics-0.5.0-beta-macos-arm64.dmg">Download .dmg <small>23 MB</small></a>
+        <div class="meta">Tecton-Geomechanics-0.5.0-beta-macos-arm64.dmg</div>
+        <ol>
+          <li>Open the disk image and drag <b>Tecton</b> into <b>Applications</b>.</li>
+          <li>The app is not signed by Apple yet. The first time, <b>right-click</b> (or Control-click) Tecton in Applications › <b>Open</b> › <b>Open</b>.</li>
+          <li>If macOS still refuses (macOS 15 and later), open <b>System Settings › Privacy &amp; Security</b>, scroll down and click <b>Open Anyway</b>.</li>
+          <li>After the first start, it opens normally.</li>
+        </ol>
+      </div>
+    </div>
+    <div class="dl-more reveal">
+      <a href="https://github.com/alialdhamen1986-star/Tecton_Geomechanics_Releases/releases/download/v0.5.0-beta/SHM-017_synthetic_well_package.zip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M8 6h8M8 18h8M6 10h12M6 14h12"/></svg><div><b>Sample well SHM-017</b><span>Synthetic logs, image, tops, tests and answer keys · 8.5 MB</span></div></a>
+      <a href="https://github.com/alialdhamen1986-star/Tecton_Geomechanics_Releases/releases/download/v0.5.0-beta/TECTON_FOR_AI_AGENTS.md"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3a4 4 0 0 0-4 4v1H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2h-2V7a4 4 0 0 0-4-4z"/><circle cx="9" cy="14" r="1"/><circle cx="15" cy="14" r="1"/></svg><div><b>AI agent guide</b><span>TECTON_FOR_AI_AGENTS.md · 38 KB</span></div></a>
+      <a href="https://github.com/alialdhamen1986-star/Tecton_Geomechanics_Releases/releases"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h10"/></svg><div><b>All releases</b><span>Release notes and previous versions</span></div></a>
+    </div>
+
+    <div class="warn-walk" id="browser-warning">
+      <div class="reveal">
+        <span class="eyebrow">Step 1 · Your browser may block the download</span>
+        <h2 style="font-size:clamp(26px,3vw,36px);margin:12px 0 14px">“isn't commonly downloaded”? Keep the file.</h2>
+        <p class="lead" style="font-size:16.5px;margin-bottom:22px">Browsers hold back new programs that few people have downloaded yet. Tecton is new, so Edge, Chrome or Firefox may pause the download and ask you to confirm. Pick your browser:</p>
+        <div class="howto" style="background:transparent;border:0">
+          <div class="tabs" id="brTabs" style="border-bottom:1px solid var(--line)">
+            <button class="on" data-b="edge">Microsoft Edge</button><button data-b="chrome">Google Chrome</button><button data-b="firefox">Firefox</button>
+          </div>
+          <div class="pane on" data-b="edge" style="padding:18px 0 0"><ol class="wsteps">
+            <li><h4>Open the downloads panel</h4>It opens on its own at the top right, or press <kbd>Ctrl</kbd>+<kbd>J</kbd>. The file shows “isn't commonly downloaded”.</li>
+            <li><h4>Click ⋯ (More actions) › Keep</h4>Hover over the file to see the ⋯ button.</li>
+            <li><h4>Click “Show more” › “Keep anyway”</h4>Edge asks you to confirm once more. The file is then saved to Downloads.</li>
+          </ol></div>
+          <div class="pane" data-b="chrome" style="padding:18px 0 0"><ol class="wsteps">
+            <li><h4>Open the download bubble</h4>Click the download icon at the top right, or press <kbd>Ctrl</kbd>+<kbd>J</kbd> for the downloads page.</li>
+            <li><h4>Choose “Download suspicious file” or “Keep”</h4>Chrome may say the file “isn't commonly downloaded” or “may be dangerous”. In the bubble, click the arrow next to the file and choose <b>Download suspicious file</b>; on the downloads page choose <b>Keep</b> / <b>Download anyway</b>.</li>
+            <li><h4>Confirm</h4>Chrome saves the file to Downloads.</li>
+          </ol></div>
+          <div class="pane" data-b="firefox" style="padding:18px 0 0"><ol class="wsteps">
+            <li><h4>Open the downloads list</h4>Click the download arrow in the toolbar, or press <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Y</kbd>.</li>
+            <li><h4>Click the file's warning</h4>Firefox shows “This file is not commonly downloaded”.</li>
+            <li><h4>Click “Allow download”</h4>Firefox saves the file to Downloads.</li>
+          </ol></div>
+        </div>
+        <p style="color:var(--faint);font-size:13.5px;margin-top:6px">Microsoft Defender may also scan the file for a few seconds after it is saved; that is normal.</p>
+      </div>
+      <div class="reveal">
+        <div class="edge" id="edgeMock">
+          <div class="eh">Downloads <span>⋯</span></div>
+          <div class="ei">
+            <div class="efile"><span class="zip">ZIP</span><div><b>Tecton-Geomechanics-0.5.0-beta-windows-x64.zip</b><small>⚠ This file isn't commonly downloaded. Make sure you trust it before you open it.</small></div><span class="emore" id="edgeMore">⋯</span></div>
+            <div class="emenu" id="edgeMenu"><span>Delete</span><span class="k" id="edgeKeep">Keep</span><span>Report this file as safe</span><span>Learn more</span></div>
+          </div>
+          <div class="econf" id="edgeConf">
+            <b>Make sure you trust Tecton-Geomechanics-…zip before you open it</b>
+            <p>Microsoft Defender SmartScreen couldn't verify if this file is safe because it isn't commonly downloaded.</p>
+            <div class="erow"><span class="sm" id="edgeShow">Show more ▾</span><span class="ka" id="edgeKA">Keep anyway</span><span>Delete</span></div>
+          </div>
+          <div class="edone" id="edgeDone">✓ Saved to Downloads. Next: extract the zip.</div>
+          <span class="hint" id="edgeHint">① click ⋯</span>
+        </div>
+        <p style="color:var(--faint);font-size:13px;margin-top:12px">Illustration of Microsoft Edge. Click through it: ⋯ › Keep › Show more › Keep anyway.</p>
+      </div>
+    </div>
+
+    <div class="warn-walk" id="smartscreen">
+      <div class="reveal">
+        <span class="eyebrow">Step 2 · When you start Tecton.exe</span>
+        <h2 style="font-size:clamp(26px,3vw,36px);margin:12px 0 14px">“Windows protected your PC” is expected. Here's what to do.</h2>
+        <p class="lead" style="font-size:16.5px;margin-bottom:26px">Tecton is a new program that is not yet code-signed, so Microsoft Defender SmartScreen does not recognise the publisher. It shows this screen for any unsigned program the first time it runs. It is a warning, not a virus detection.</p>
+        <ol class="wsteps">
+          <li><h4>Click “More info”</h4>The small link under the message. The app name and “Unknown publisher” appear.</li>
+          <li><h4>Click “Run anyway”</h4>The button appears at the bottom. Windows remembers your choice; you won't see this again for this version.</li>
+          <li><h4>Accept the licence agreement</h4>On first start Tecton shows its licence agreement. Read it and choose <b>I accept</b>.</li>
+        </ol>
+        <p style="color:var(--faint);font-size:13.5px;margin-top:6px">Only download Tecton from this site or its GitHub Releases page.</p>
+      </div>
+      <div class="reveal">
+        <div class="ss" id="ss">
+          <div class="t">Windows protected your PC</div>
+          <p>Microsoft Defender SmartScreen prevented an unrecognized app from starting. Running this app might put your PC at risk.</p>
+          <span class="more" id="ssMore">More info</span><span class="hint">① click</span>
+          <div class="det" id="ssDet">App: Tecton.exe<br>Publisher: Unknown publisher</div>
+          <div class="btns"><span class="run">Run anyway</span><span>Don't run</span></div>
+        </div>
+        <p style="color:var(--faint);font-size:13px;margin-top:12px">Illustration. Click “More info” to see the next screen.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GETTING STARTED -->
+<section id="start" style="background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Getting started</span>
+      <h2>Your first model in six steps.</h2>
+      <p class="lead">Tecton opens with an empty project. Use your own well, or download the synthetic sample well SHM-017 to follow the tutorials.</p>
+    </div>
+    <div class="gs reveal">
+      <div><h3>Create a project</h3><p>On the start page choose <b>New project…</b> and save the <code>.json</code> file. Tecton saves after every change.</p></div>
+      <div><h3>Load your data</h3><p>Drag LAS or CSV files onto the window. Curves are recognised by family and unit. Enter datums, the survey and the formation tops in <b>Data</b>.</p></div>
+      <div><h3>Add calibration</h3><p>Formation pressure tests, LOT/XLOT/FIT, kicks and losses. They anchor pore pressure and stresses.</p></div>
+      <div><h3>Build the model</h3><p>Open <b>1D GM model</b> and work left to right: log preparation, zonation, overburden, pore pressure, rock properties, stresses.</p></div>
+      <div><h3>Check stability</h3><p>Open <b>Wellbore stability</b> for the mud weight window, wall-failure plots and the orientation and hemisphere plots.</p></div>
+      <div><h3>Calibrate and export</h3><p>Match the caliper, image and tests, compare scenarios, then export figures and curves for your report.</p></div>
+    </div>
+    <div class="tutorials">
+      <div class="reveal">
+        <h3 style="margin-bottom:14px">Step-by-step tutorials with the sample well</h3>
+        <ul class="tlist">
+          <li><b>01</b><div>Load the well<span>Datums, logs, survey, tops and pressure points</span></div></li>
+          <li><b>02</b><div>Petrophysics<span>Shale volume, crossplot lithology, porosity, saturation</span></div></li>
+          <li><b>03</b><div>The 1D mechanical earth model<span>Overburden, Eaton pore pressure, rock properties, stresses</span></div></li>
+          <li><b>04</b><div>Wellbore stability and calibration<span>Collapse and breakdown, breakout width, orientation plots</span></div></li>
+          <li><b>05</b><div>Borehole image<span>Automatic picking, rose diagrams, SHmax azimuth</span></div></li>
+          <li><b>06</b><div>Let an AI agent build the model<span>The whole workflow from one chat message</span></div></li>
+        </ul>
+        <p style="margin-top:14px"><a href="https://github.com/alialdhamen1986-star/Tecton_Geomechanics_Releases#tutorials">Open the tutorials →</a></p>
+      </div>
+      <div class="reveal">
+        <h3 style="margin-bottom:14px">Handy keys</h3>
+        <div class="keys">
+          <span><kbd>F1</kbd></span><span>Help and theory for what is on screen</span>
+          <span><kbd>F5</kbd></span><span>Run the model</span>
+          <span><kbd>Ctrl</kbd>+<kbd>Z</kbd></span><span>Undo the last change (yours or the agent's)</span>
+          <span><kbd>Ctrl</kbd>+<kbd>O</kbd></span><span>Open a project</span>
+          <span><kbd>Esc</kbd></span><span>Close the open tool window</span>
+        </div>
+        <div class="note warn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3 2 20h20L12 3z"/><path d="M12 10v4M12 17h.01"/></svg><div><b>About the sample data.</b> SHM-017 is pure synthetic data generated by Claude Fable 5.2. The well, field and formations (Formation A to Q) are fictional, and its coordinates are a placeholder (0° N, 0° E).</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Gallery</span>
+      <h2>Take a closer look.</h2>
+      <p class="lead">All screenshots show the synthetic sample well SHM-017 in the default Dark gray theme. Click any image to enlarge it.</p>
+    </div>
+    <div class="gallery reveal" id="gallery-grid"></div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq" style="padding-top:30px">
+  <div class="wrap">
+    <div class="sec-head reveal"><span class="eyebrow">FAQ</span><h2>Questions, answered.</h2></div>
+    <div class="faq reveal">
+      <details><summary>Is Tecton really free?</summary><p>Yes. Tecton Geomechanics is free to use, for study, teaching, research and other work. It is closed source: you may not modify, decompile or reuse any part of the software. See the licence agreement.</p></details>
+      <details><summary>Why does it say the licence ends after a year?</summary><p>Each release runs for one year from its build date. Updating to a newer release renews it. Use <b>Help › Check for updates</b>; on Windows it downloads, installs and restarts Tecton for you. Your projects are never touched.</p></details>
+      <details><summary>Does my data leave my computer?</summary><p>Not through Tecton. Projects are ordinary files on your disk and the program needs the internet only for update checks. If you connect an AI agent, what the agent reads may be sent to its provider under that provider's terms, which is why raw values are off by default.</p></details>
+      <details><summary>Which AI assistants work with it?</summary><p>Any client that supports the Model Context Protocol: Claude desktop, Claude Code, the ChatGPT desktop app and Codex, Gemini CLI, VS Code, Cursor, LM Studio and others. Connect AI… sets up the common ones automatically.</p></details>
+      <details><summary>Can I use it for coursework, a thesis or a class?</summary><p>Yes, that is what it is made for. Describe the methods you used in your work: the model provenance panel lists every method and equation behind a result, and the help gives the references. Instructors can use the synthetic well SHM-017 and its answer keys as an exercise.</p></details>
+      <details><summary>Can I trust the results?</summary><p>Tecton is beta software in an experimental phase. Results are model estimates that might need revision. Review them against field data and the judgement of a qualified engineer before using them for any decision.</p></details>
+      <details><summary>What data formats does it read?</summary><p>LAS 2.0 and CSV, including array curves such as borehole images; surveys, tops and calibration points as tables. It exports PNG, SVG, PDF, LAS, CSV and JSON.</p></details>
+      <details><summary>Is there a Linux or Intel Mac version?</summary><p>Not yet. Version 0.5 Beta runs on Windows 10/11 (x64) and on macOS 12+ on Apple Silicon.</p></details>
+      <details><summary>Where do I report a problem?</summary><p>Open an issue on the <a href="https://github.com/alialdhamen1986-star/Tecton_Geomechanics_Releases/issues">GitHub page</a>. Please include the version from Help › About and, if Tecton closed unexpectedly, the <code>crash.log</code> from its settings folder.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="closing">
+  <div class="wrap">
+    <img src="assets/tecton-mark-dark.svg" alt="">
+    <h2>Start learning wellbore geomechanics today.</h2>
+    <p class="lead">Free for students, researchers and learners. A sample well, the theory and an AI tutor included.</p>
+    <div class="cta">
+      <a class="btn btn-primary" href="#download">Download Tecton Geomechanics</a>
+      <a class="btn btn-ghost" href="https://github.com/alialdhamen1986-star/Tecton_Geomechanics_Releases">View on GitHub</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Ali Aldhamen. All rights reserved.</span>
+    <a href="https://github.com/alialdhamen1986-star/Tecton_Geomechanics_Releases/blob/main/LICENSE.md">Licence agreement</a>
+    <a href="https://github.com/alialdhamen1986-star/Tecton_Geomechanics_Releases/blob/main/THIRD-PARTY-NOTICES.md">Third-party notices</a>
+    <a href="https://github.com/alialdhamen1986-star/Tecton_Geomechanics_Releases/releases">Releases</a>
+    <span class="sp">Free for students, researchers and learners · Closed source · Experimental beta: results might need revision.</span>
+  </div>
+</footer>
+
+<div class="lb" id="lb"><img alt=""><p></p></div>
+<script src="assets/site.js"></script>
+</body>
+</html>
