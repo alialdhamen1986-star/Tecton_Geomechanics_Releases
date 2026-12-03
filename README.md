@@ -4,6 +4,8 @@
 
 **Wellbore geomechanics, petrophysics and borehole-image interpretation on the desktop, with a built-in interface for AI agents.**
 
+**Website: [www.tectongeomechanics.com](https://www.tectongeomechanics.com)**
+
 Tecton Geomechanics builds a one-dimensional mechanical earth model (1D MEM) from well logs and turns it into a safe mud weight window. It covers the full workflow, from log preparation to wellbore stability, in one program. An AI agent such as Claude, ChatGPT, Codex or Gemini can operate it through the Model Context Protocol (MCP) while you watch every change on screen.
 
 > **Free to use. Closed source. Experimental (beta).** Results are estimates and might need revision. Read the [licence agreement](LICENSE.md) before use.
