@@ -61,7 +61,6 @@ The folder contains:
 | `gm.exe` | Command-line tool (scripting and batch work). |
 | `LICENSE.md`, `README.md`, `THIRD-PARTY-NOTICES.md` | Licence, this guide and open-source notices. |
 | `TECTON_FOR_AI_AGENTS.md` | Guide for AI agents: how to connect and how to work with the software. |
-| `samples\SHM-017\` | The synthetic sample well. |
 
 ### macOS 12 or later (Apple Silicon)
 
@@ -94,7 +93,7 @@ Display units: choose **MD/TVD**, **ft/m** and the mud-weight unit in the step b
 
 ## Tutorials
 
-All tutorials use the synthetic well **SHM-017** in `samples\SHM-017` (see [Sample data](#sample-data-shm-017-synthetic-well)). Depths in the sample are in **feet MD from the drill floor (DFE = 287.2 ft above MSL)**; the well is vertical.
+All tutorials use the synthetic well **SHM-017**, a separate download: `SHM-017_synthetic_well_package.zip` on the [releases page](https://github.com/alialdhamen1986-star/Tecton_Geomechanics_Releases/releases) (see [Sample data](#sample-data-shm-017-synthetic-well)). Depths in the sample are in **feet MD from the drill floor (DFE = 287.2 ft above MSL)**; the well is vertical.
 
 ### Tutorial 1: Load the well
 
@@ -102,9 +101,9 @@ All tutorials use the synthetic well **SHM-017** in `samples\SHM-017` (see [Samp
 2. Create the well **SHM-017** and enter the datums from `SHM-017_WELL_HEADER_AND_GEOLOGY.txt`: reference DF, elevation 287.2 ft (87.5 m) above MSL, ground level 257.2 ft (78.4 m), onshore.
 3. Drag `SHM-017_MAIN_LOGS.las` onto the window. The curves GR, CAL13, CAL24, RHOB, NPHI, PEF, DTC, DTS, RD, RS and TEMP are recognised by family and unit.
 4. Set a vertical survey (0° inclination from surface to 4,000 ft).
-5. Enter the formation tops from `SHM-017_FORMATION_TOPS.txt` (Dhalaa Limestone 2,405 ft to Sahm Basal Sand 3,742 ft).
+5. Enter the formation tops from `SHM-017_FORMATION_TOPS.txt` (Formation L 2,405 ft to Q Basal Sand 3,742 ft).
 6. Add the pressure points from `SHM-017_PRESSURE_POINTS.txt`. Use only the tests marked **VALID**.
-7. Open the **Logs** view and check the data. Note the caliper enlargements in the lower Hadeer Shale and the Sahm Shale Marker: these are the breakouts the model should reproduce.
+7. Open the **Logs** view and check the data. Note the caliper enlargements in the lower Formation N and the Q Shale Marker: these are the breakouts the model should reproduce.
 
 ### Tutorial 2: Petrophysics
 
@@ -116,7 +115,7 @@ All tutorials use the synthetic well **SHM-017** in `samples\SHM-017` (see [Samp
 ### Tutorial 3: The 1D mechanical earth model
 
 1. **Overburden:** integrate the density log; extrapolate above 2,500 ft with a trend.
-2. **Pore pressure:** fit the normal compaction trend to the sonic in the shales and calibrate Eaton's exponent to the pressure points. The reservoirs are depleted (about 220 psi in the Nafl and 290 psi in the Sahm), so use the pressure points rather than the shale trend in the sands.
+2. **Pore pressure:** fit the normal compaction trend to the sonic in the shales and calibrate Eaton's exponent to the pressure points. The reservoirs are depleted (about 220 psi in the Formation O and 290 psi in the Formation Q), so use the pressure points rather than the shale trend in the sands.
 3. **Rock properties:** dynamic to static elastic properties, UCS and friction angle from the equation library.
 4. **Horizontal stresses:** effective stress ratio or poroelastic method. The sample was built with SHmax azimuth **N045E** and a strike-slip to normal-faulting regime.
 5. Press **F5** to run the model.
@@ -125,7 +124,7 @@ All tutorials use the synthetic well **SHM-017** in `samples\SHM-017` (see [Samp
 
 1. Open **Wellbore stability**. Choose a failure criterion and the allowed breakout width.
 2. Compare the predicted collapse mud weight with the 9.6 ppg mud used and with the caliper: the model should predict breakouts where the hole is enlarged.
-3. Open the orientation plots at a depth in the Hadeer Shale to see how the mud weight window changes with well inclination and azimuth.
+3. Open the orientation plots at a depth in the Formation N to see how the mud weight window changes with well inclination and azimuth.
 4. Adjust the stresses or rock strength until the model matches the observations. Every change can be undone (Ctrl+Z).
 
 ### Tutorial 5: Borehole image
@@ -139,7 +138,7 @@ All tutorials use the synthetic well **SHM-017** in `samples\SHM-017` (see [Samp
 
 Connect an AI agent (next section) and ask it, for example:
 
-> "Open my SHM-017 project. Load the logs, tops and valid pressure points from the sample folder, build the 1D geomechanical model, calibrate it to the caliper and show me the mud weight window. Explain each step and cite the sources."
+> "Open my SHM-017 project. Load the logs, tops and valid pressure points from the SHM-017 sample folder, build the 1D geomechanical model, calibrate it to the caliper and show me the mud weight window. Explain each step and cite the sources."
 
 Keep the application open next to the agent's window: every change appears on screen as it is made, and you can undo any of them.
 
@@ -182,7 +181,7 @@ The full guide for agents, with the workflow and the command reference, is in [`
 
 ## Sample data: SHM-017 synthetic well
 
-`samples/SHM-017` (also available as a separate download) contains a complete, internally consistent **synthetic** well:
+`SHM-017_synthetic_well_package.zip` is a separate download on the [releases page](https://github.com/alialdhamen1986-star/Tecton_Geomechanics_Releases/releases); the program itself ships with no sample or demo project. The package contains a complete, internally consistent **synthetic** well:
 
 | File | Contents |
 |---|---|
@@ -194,6 +193,8 @@ The full guide for agents, with the workflow and the command reference, is in [`
 | `SHM-017_IMAGE_INTERPRETATION_KEY.txt` | Answer key: every fracture, breakout and induced fracture |
 | `SHM-017_PETRO_GEOMECH_MODEL.las` | Answer key: petrophysical and geomechanical model |
 | `SHM-017_QC_*.png` | Quality-control plots |
+
+> **Data note:** the SHM-017 data is pure synthetic data generated by **Claude Fable 5.2** (Anthropic). No measured data was used. The formations are named Formation A to Q and the header coordinates are a placeholder (0 N, 0 E).
 
 **The SHM-017 data is entirely invented** for demonstration and training. The well, the Sahm Dome field and all formation names are fictional, and the data does not describe any real well, field, operator or location. Do not use it for any operational purpose.
 
