@@ -7,6 +7,8 @@
 Tecton Geomechanics builds a one-dimensional mechanical earth model (1D MEM) from well logs and turns it into a safe mud weight window. It covers the full workflow, from log preparation to wellbore stability, in one program. An AI agent such as Claude, ChatGPT, Codex or Gemini can operate it through the Model Context Protocol (MCP) while you watch every change on screen.
 
 > **Free to use. Closed source. Experimental (beta).** Results are estimates and might need revision. Read the [licence agreement](LICENSE.md) before use.
+>
+> **Not a replacement for professional tools.** Tecton is made for learning, teaching and research. The author has no cybersecurity expertise and **does not guarantee data security against hackers or other third parties**. Keep confidential or company data out of it, and use it at your own risk.
 
 ---
 
@@ -206,6 +208,8 @@ Tecton Geomechanics is **free to use** for personal, academic, research and comm
 - You may **not** modify, decompile, reverse engineer, or copy or reuse any part of the software (code, interface, icons, equations, help text), or use it to train a competing product.
 - Each release is licensed for one year from its build date and is renewed by updating.
 - **The software is experimental. Results are estimates and might need revision.** They must be reviewed by a qualified engineer and must not be the sole basis for decisions affecting well control, safety or the environment.
+- **Tecton is not meant to replace professional geomechanics software.** It is a tool for learning, teaching and research.
+- **No data-security guarantee.** The author has no cybersecurity expertise and does not guarantee that the software, or the data you use in it, is secure against hackers or other third parties. Keep confidential or company data out of it.
 - The software is provided "as is", without warranty. The agreement is governed by the laws of the Kingdom of Saudi Arabia.
 
 Copyright © 2026 Ali Aldhamen. All rights reserved.
