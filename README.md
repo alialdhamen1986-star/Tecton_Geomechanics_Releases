@@ -142,9 +142,9 @@ All tutorials use the synthetic well **SHM-017**, a separate download: `SHM-017_
 
 ### Tutorial 6: Let an AI agent build the model
 
-Connect an AI agent with **Help > Connect AI…** (see the next section), restart the AI client, and ask it, for example:
+Connect an AI agent with **Help > Connect AI…** (see the next section) and restart the AI client. In Tecton, create a project (**File > New project…**) and save it in the SHM-017 sample folder (**File > Save project as…**): the agent may use only the files in the project's folder. Then ask it, for example:
 
-> "Open my SHM-017 project. Load the logs, tops and valid pressure points from the SHM-017 sample folder, build the 1D geomechanical model, calibrate it to the caliper and show me the mud weight window. Explain each step and cite the sources."
+> "Load the logs, tops and valid pressure points from the SHM-017 files in the project folder, build the 1D geomechanical model, calibrate it to the caliper and show me the mud weight window. Explain each step and cite the sources."
 
 Keep the application open next to the agent's window: every change appears on screen as it is made, and you can undo any of them.
 
@@ -174,7 +174,11 @@ Replace `<you>` with your Windows user name; **Connect AI…** shows the exact c
 - `--project <file.json>` serves one project file without the application window.
 - `--follow-app --http <port>` serves the streamable HTTP transport at `http://127.0.0.1:<port>/mcp/<token>` for clients that only connect to remote servers. Anyone who has the full address can read and change the project: do not publish it.
 
-**Data access.** By default the agent receives statistics and summaries, not sample values. You can allow sample values under **Connect AI… > Data access**; only you can change this setting, not the agent. Information an agent reads may be sent to its provider under the provider's own terms.
+**File access.** The agent may read and write files only in the folder of the open project (and its sub-folders), and only the file types each command needs (LAS, CSV, JSON, SVG and text). Network paths and links that lead elsewhere are refused. To let it use another folder, add the folder under **Connect AI… > File access > Allow another folder…**; a whole drive or your user folder cannot be added. A project saved directly in a drive root or in your user folder gives the agent no file access: save it in a folder of its own. The agent cannot open another project file; you open projects yourself.
+
+**Safety copy.** Before the agent's first change to a project in a session, Tecton copies the project file to `<name>.backup-before-ai.json` beside it. Every change is also in the history and can be undone.
+
+**Data access.** By default the agent receives statistics and summaries, not sample values: `curve_values`, `image_values`, `petro_crossplot` and data exports (CSV, LAS, JSON) are refused, while SVG plots are allowed. You can allow sample values under **Connect AI… > Data access**; only you can change this setting, not the agent. These limits reduce what a misled agent can do; they are not a guarantee. Information an agent reads may be sent to its provider under the provider's own terms.
 
 The full guide for agents, with the workflow and the command reference, is in [`TECTON_FOR_AI_AGENTS.md`](TECTON_FOR_AI_AGENTS.md). Give it to your agent, or let the agent read it through the `help` tool.
 

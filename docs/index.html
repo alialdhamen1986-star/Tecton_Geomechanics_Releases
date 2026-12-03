@@ -175,13 +175,13 @@
           <h3>Ask, watch and steer</h3>
           <p>Keep Tecton next to the chat. The agent works on the project you have open, and every change it makes appears on screen right away, marked “by AI agent” in the history. Don't like a change? Undo it.</p>
         </div>
-        <div class="note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><div><b>You control what the AI sees.</b> By default the agent receives statistics and summaries, not your raw log values. Only you can allow sample values, under <b>Connect AI… › Data access</b>; the agent cannot change it.</div></div>
+        <div class="note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><div><b>You control what the AI sees and touches.</b> By default the agent receives statistics and summaries, not your raw log values; only you can allow sample values, under <b>Connect AI… › Data access</b>. It may read and write files only in your project's folder (or folders you allow under <b>File access</b>), and Tecton keeps a copy of your project before its first change.</div></div>
       </div>
 
       <div class="chat reveal" id="chat">
         <header><span class="dot"></span> Your AI assistant · connected to <b style="color:var(--text);margin-left:4px">geomechanics</b></header>
         <div class="body">
-          <div class="msg user typing">Build the geomechanical model of SHM-017 from the sample folder, calibrate it to the caliper and show me the mud weight window.</div>
+          <div class="msg user typing">Build the geomechanical model of SHM-017 from the files in the project folder, calibrate it to the caliper and show me the mud weight window.</div>
           <div class="tools typing">
             <div class="tool">project_summary <em>ok</em></div>
             <div class="tool">help · topic "agent" <em>ok</em></div>

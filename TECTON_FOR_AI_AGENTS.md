@@ -79,9 +79,10 @@ Check the connection with `project_summary`. If it reports no project, ask the u
 4. **Units.** Commands take and return SI values (depths in metres, pressures in Pa unless a `unit` argument is given). `import_csv`, `set_survey` and the image commands accept `depth_unit` (m or ft); LAS files carry their own units. Mud weights accept ppg, sg and other units through `emw_unit` / `unit`. Convert carefully: the user usually reads feet and ppg.
 5. **Scenarios.** Only the active scenario can be modelled. Check `scenario_list`; activate or create the scenario you need. Do not modify a locked scenario.
 6. **Show, then keep or revert.** To demonstrate the effect of a parameter: inspect (`mem_summary`), change (`mem_configure`), recompute (`mem_run`), report the difference, then `undo` if the user does not want to keep it.
-7. **Data access.** At the level `summaries` (the default), `curve_values` is blocked and you receive statistics only. Only the user can change the level (Connect AI… > Data access). Do not ask the user to work around it.
+7. **Data access.** At the level `summaries` (the default), `curve_values`, `image_values`, `petro_crossplot` and data exports (CSV, LAS, JSON) are blocked and you receive statistics only; SVG plots are allowed. Only the user can change the level (Connect AI… > Data access). Do not ask the user to work around it.
+   **File access.** Every `path` you give is checked: only the folder of the open project (relative paths start there) and the folders the user allowed under Connect AI… > File access, and only the file types the command needs (`import_las`: .las/.txt; `import_csv`, `set_survey`, `neutron_chart_set`: .csv/.txt; `export`: .csv/.las/.svg/.json; `export_picks`: .csv; `export_rose`: .csv/.svg; `hemisphere`: .svg; `project_save`: .json). Network paths are refused. `project_load` is not available to you: ask the user to open another project in Tecton. If a file is elsewhere, ask the user to copy it into the project folder or to allow its folder. Before your first change in a session the project file is copied to `<name>.backup-before-ai.json`.
 8. **Results are estimates.** The software is experimental. Present results as model estimates that need review against field data by a qualified engineer, never as instructions for well operations.
-9. **Ask before destructive actions** such as `well_delete`, `scenario_delete`, `project_load` or deleting picks and points, unless the user asked for them.
+9. **Ask before destructive actions** such as `well_delete`, `scenario_delete`, `project_save` to another file or deleting picks and points, unless the user asked for them.
 
 ## 4. Workflow
 
@@ -130,7 +131,7 @@ Tecton Geomechanics is free to use, closed source and experimental. Its output m
 ## 8. Command reference
 - `project_summary`: Wells, curves, tops, points and model status. No arguments.
 - `project_save`: Save the project. Args: path.
-- `project_load` (modifies the project): Load a project file, replacing the current one. Args: path.
+- `project_load` (modifies the project): Load a project file, replacing the current one (user only; refused for an AI agent). Args: path.
 - `set_ai_data_access` (modifies the project): AI data access level. Args: level = 'values' or 'summaries'. Only the user (not the AI) can change it.
 - `well_create` (modifies the project): Create or update a well. Args: well; header {uwi, field, operator, country, rig, comment}; datums: reference (DF|KB|RKB|RT|GL|MSL), sea_datum (MSL|LAT), kb_elev (elevation of the reference above the sea datum, m; the DFE for DF), gl_elev (m), water_depth (m), offshore (bool), water_table (m); location: epsg plus easting/northing (CRS units), or lat/lon (CRS datum, degrees), or wgs84_lat/wgs84_lon; the other representations and the grid convergence are computed; north {kind: true|grid|magnetic, declination}. Grid convergence is taken from the location unless given in north.convergence.
 - `crs_search`: Search the EPSG coordinate reference systems. Args: query (code or words of the name, e.g. 'UTM 39N', 'ED50', '2318'), limit (default 30).
