@@ -85,7 +85,7 @@ The MCP server is the application itself, started with `--mcp`: `/Applications/T
 
 ## Getting started
 
-1. **Accept the licence agreement.** It is shown on first start; the program runs once it is accepted.
+1. **Start Tecton.** On Windows use the desktop shortcut or the Start menu; you accepted the licence agreement in the installer. On macOS open Tecton from Applications and accept the licence agreement, which is shown on first start.
 2. **Create a project.** On the start page choose **New project…** and save the project file (`.json`). The project is saved automatically after every change.
 3. **Load data.** Drag LAS or CSV files onto the window, or use the **Data** module. Enter the datums (reference elevation, ground level or water depth), the survey and the formation tops.
 4. **Build the model.** Work through the steps of the **1D GM model** module from left to right. Each tool in the ribbon opens its own window; every change re-runs the model.
@@ -142,7 +142,7 @@ All tutorials use the synthetic well **SHM-017**, a separate download: `SHM-017_
 
 ### Tutorial 6: Let an AI agent build the model
 
-Connect an AI agent (next section) and ask it, for example:
+Connect an AI agent with **Help > Connect AI…** (see the next section), restart the AI client, and ask it, for example:
 
 > "Open my SHM-017 project. Load the logs, tops and valid pressure points from the SHM-017 sample folder, build the 1D geomechanical model, calibrate it to the caliper and show me the mud weight window. Explain each step and cite the sources."
 
